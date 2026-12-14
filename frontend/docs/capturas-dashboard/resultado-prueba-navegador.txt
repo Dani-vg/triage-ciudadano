@@ -1,0 +1,20 @@
+OK   capturista: Inicio se ve
+OK   capturista: Mapa bloqueado
+OK   auditor: Inicio se ve
+OK   auditor: Mapa se ve
+OK   supervisor: Inicio se ve
+OK   supervisor: Mapa se ve
+OK   Inicio: las seis tarjetas
+OK   Inicio: medidores con sus metas
+OK   Inicio: exactamente tres gráficas
+OK   Inicio: exactamente seis tarjetas
+OK   Inicio: las gráficas se dibujan
+OK   Gráfica por día con 30 días: 30 puntos
+OK   Error: la gráfica explica y ofrece "Volver a intentar"
+OK   Error: al volver la conexión, "Volver a intentar" carga de nuevo
+OK   Mapa: sin rojo, ámbar ni verde (5 tonos)
+OK   Mapa: al elegir una colonia se abre el panel con sus datos
+OK   Mapa: filtro de categoría aplicado
+OK   Mapa en celular: los datos se abren en hoja inferior
+
+Sin errores en la consola

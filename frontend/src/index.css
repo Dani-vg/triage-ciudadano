@@ -1,0 +1,311 @@
+/* =====================================================================
+   Triage Ciudadano — Sistema de diseño (agente Diseño UI)
+   Todos los colores y medidas viven aquí. Ningún componente escribe
+   colores ni medidas a mano: usa las clases que salen de estos tokens
+   (bg-primario, text-texto-suave, rounded-tarjeta, shadow-suave, etc.).
+   ===================================================================== */
+
+/* Fuente Inter (Google Fonts). Si no carga, se usa la fuente del sistema. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'animate.css';
+
+/* Modo oscuro: se activa con la clase .oscuro en <html> (lo maneja useModoOscuro). */
+@custom-variant dark (&:where(.oscuro, .oscuro *));
+
+/* ---------- Valores en modo claro ---------- */
+:root {
+  --t-primario: #1e3a8a;
+  --t-primario-hover: #1d4ed8;
+  --t-primario-texto: #1e3a8a; /* enlaces y textos en color principal */
+  --t-primario-suave: #e0e7ff; /* fondos con tinte principal */
+  --t-sobre-primario: #ffffff;
+
+  --t-fondo: #f8fafc;
+  --t-superficie: #ffffff;
+  --t-sutil: #f1f5f9; /* hover, filas alternas, esqueletos */
+  --t-sutil-fuerte: #e2e8f0;
+  --t-borde: #e2e8f0;
+  --t-borde-fuerte: #cbd5e1;
+  --t-texto: #0f172a;
+  --t-texto-suave: #475569; /* ayudas y textos secundarios */
+  --t-texto-tenue: #64748b;
+  --t-velo: rgb(15 23 42 / 0.45); /* fondo detrás de ventanas y paneles */
+
+  /* Mensajes del sistema (no son colores de prioridad) */
+  --t-error: #b91c1c;
+  --t-error-suave: #fef2f2;
+  --t-exito: #0f766e;
+  --t-exito-suave: #f0fdfa;
+  --t-advertencia: #334155;
+  --t-advertencia-suave: #f1f5f9;
+
+  /* Prioridad: SOLO para prioridad (rojo alta, ámbar media, verde baja) */
+  --t-prioridad-alta: #dc2626;
+  --t-prioridad-alta-suave: #fee2e2;
+  --t-prioridad-alta-texto: #991b1b;
+  --t-prioridad-media: #f59e0b;
+  --t-prioridad-media-suave: #fef3c7;
+  --t-prioridad-media-texto: #92400e;
+  --t-prioridad-baja: #16a34a;
+  --t-prioridad-baja-suave: #dcfce7;
+  --t-prioridad-baja-texto: #166534;
+
+  /* Estados del reporte (siempre acompañados de ícono y nombre) */
+  --t-estado-recibido: #475569;
+  --t-estado-recibido-suave: #f1f5f9;
+  --t-estado-clasificado: #0369a1;
+  --t-estado-clasificado-suave: #e0f2fe;
+  --t-estado-validacion: #6d28d9;
+  --t-estado-validacion-suave: #ede9fe;
+  --t-estado-turnado: #1d4ed8;
+  --t-estado-turnado-suave: #dbeafe;
+  --t-estado-atencion: #0e7490;
+  --t-estado-atencion-suave: #cffafe;
+  --t-estado-atendido: #0f766e;
+  --t-estado-atendido-suave: #ccfbf1;
+  --t-estado-cerrado: #334155;
+  --t-estado-cerrado-suave: #e2e8f0;
+
+  /* Escala de equidad del mapa: cinco azules, de claro a oscuro */
+  --t-equidad-1: #dbeafe;
+  --t-equidad-2: #93c5fd;
+  --t-equidad-3: #3b82f6;
+  --t-equidad-4: #1d4ed8;
+  --t-equidad-5: #1e3a8a;
+  --t-equidad-sin-datos: #e2e8f0;
+  --t-mapa-borde: #ffffff;
+
+  /* Gráficas: cuatro tonos de azul y gris para series */
+  --t-grafica-1: #1e3a8a;
+  --t-grafica-2: #3b82f6;
+  --t-grafica-3: #93c5fd;
+  --t-grafica-4: #64748b;
+  --t-grafica-rejilla: #e2e8f0;
+
+  /* Acceso */
+  --t-fondo-acceso: #e8eef9;
+
+  /* Medidas de capas y ventanas (no cambian con el modo oscuro) */
+  --t-alto-hoja: 85vh; /* hoja inferior en celular */
+  --t-alto-lista: 60vh; /* listas desplegables: buscador y campanita */
+  --t-margen-ventana: 12vh; /* espacio arriba del buscador en computadora */
+  --t-ancho-panel-movil: 85vw; /* menú en celular */
+  --t-alto-acceso: 36rem; /* tarjeta de inicio de sesión */
+  --t-columnas-reglas: 1fr 1fr 1fr auto; /* fila editable de la tabla de reglas */
+
+  /* Sombras */
+  --t-sombra-suave: 0 1px 2px rgb(15 23 42 / 0.04), 0 2px 8px rgb(15 23 42 / 0.06);
+  --t-sombra-media: 0 4px 12px rgb(15 23 42 / 0.08), 0 16px 40px rgb(15 23 42 / 0.12);
+
+  color-scheme: light;
+}
+
+/* ---------- Valores en modo oscuro ---------- */
+.oscuro {
+  --t-primario: #2563eb;
+  --t-primario-hover: #3b82f6;
+  --t-primario-texto: #93c5fd;
+  --t-primario-suave: #1e2a4a;
+  --t-sobre-primario: #ffffff;
+
+  --t-fondo: #0b1220;
+  --t-superficie: #111a2e;
+  --t-sutil: #18233a;
+  --t-sutil-fuerte: #22304b;
+  --t-borde: #1f2c45;
+  --t-borde-fuerte: #31415f;
+  --t-texto: #e2e8f0;
+  --t-texto-suave: #a5b4c8;
+  --t-texto-tenue: #8494ab;
+  --t-velo: rgb(2 6 23 / 0.65);
+
+  --t-error: #f87171;
+  --t-error-suave: #2a1518;
+  --t-exito: #5eead4;
+  --t-exito-suave: #0f2a2a;
+  --t-advertencia: #cbd5e1;
+  --t-advertencia-suave: #1b2539;
+
+  --t-prioridad-alta: #ef4444;
+  --t-prioridad-alta-suave: #3a1416;
+  --t-prioridad-alta-texto: #fca5a5;
+  --t-prioridad-media: #f59e0b;
+  --t-prioridad-media-suave: #3a2a0c;
+  --t-prioridad-media-texto: #fcd34d;
+  --t-prioridad-baja: #22c55e;
+  --t-prioridad-baja-suave: #0f2e1a;
+  --t-prioridad-baja-texto: #86efac;
+
+  --t-estado-recibido: #a5b4c8;
+  --t-estado-recibido-suave: #1b2539;
+  --t-estado-clasificado: #7dd3fc;
+  --t-estado-clasificado-suave: #0c2a3d;
+  --t-estado-validacion: #c4b5fd;
+  --t-estado-validacion-suave: #2a1f4a;
+  --t-estado-turnado: #93c5fd;
+  --t-estado-turnado-suave: #172a52;
+  --t-estado-atencion: #67e8f9;
+  --t-estado-atencion-suave: #0b3038;
+  --t-estado-atendido: #5eead4;
+  --t-estado-atendido-suave: #0c312d;
+  --t-estado-cerrado: #cbd5e1;
+  --t-estado-cerrado-suave: #263247;
+
+  --t-equidad-1: #1e3a5f;
+  --t-equidad-2: #1d4ed8;
+  --t-equidad-3: #3b82f6;
+  --t-equidad-4: #93c5fd;
+  --t-equidad-5: #dbeafe;
+  --t-equidad-sin-datos: #22304b;
+  --t-mapa-borde: #0b1220;
+
+  --t-grafica-1: #93c5fd;
+  --t-grafica-2: #3b82f6;
+  --t-grafica-3: #1d4ed8;
+  --t-grafica-4: #94a3b8;
+  --t-grafica-rejilla: #22304b;
+
+  --t-fondo-acceso: #0b1220;
+
+  --t-sombra-suave: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.25);
+  --t-sombra-media: 0 4px 12px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.45);
+
+  color-scheme: dark;
+}
+
+/* ---------- Tokens de Tailwind (generan las clases) ---------- */
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* El texto nunca es menor de 14 px: el tamaño más pequeño también es 14 px. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+
+  --color-primario: var(--t-primario);
+  --color-primario-hover: var(--t-primario-hover);
+  --color-primario-texto: var(--t-primario-texto);
+  --color-primario-suave: var(--t-primario-suave);
+  --color-sobre-primario: var(--t-sobre-primario);
+
+  --color-fondo: var(--t-fondo);
+  --color-superficie: var(--t-superficie);
+  --color-sutil: var(--t-sutil);
+  --color-sutil-fuerte: var(--t-sutil-fuerte);
+  --color-borde: var(--t-borde);
+  --color-borde-fuerte: var(--t-borde-fuerte);
+  --color-texto: var(--t-texto);
+  --color-texto-suave: var(--t-texto-suave);
+  --color-texto-tenue: var(--t-texto-tenue);
+  --color-velo: var(--t-velo);
+
+  --color-error: var(--t-error);
+  --color-error-suave: var(--t-error-suave);
+  --color-exito: var(--t-exito);
+  --color-exito-suave: var(--t-exito-suave);
+  --color-advertencia: var(--t-advertencia);
+  --color-advertencia-suave: var(--t-advertencia-suave);
+
+  --color-prioridad-alta: var(--t-prioridad-alta);
+  --color-prioridad-alta-suave: var(--t-prioridad-alta-suave);
+  --color-prioridad-alta-texto: var(--t-prioridad-alta-texto);
+  --color-prioridad-media: var(--t-prioridad-media);
+  --color-prioridad-media-suave: var(--t-prioridad-media-suave);
+  --color-prioridad-media-texto: var(--t-prioridad-media-texto);
+  --color-prioridad-baja: var(--t-prioridad-baja);
+  --color-prioridad-baja-suave: var(--t-prioridad-baja-suave);
+  --color-prioridad-baja-texto: var(--t-prioridad-baja-texto);
+
+  --color-estado-recibido: var(--t-estado-recibido);
+  --color-estado-recibido-suave: var(--t-estado-recibido-suave);
+  --color-estado-clasificado: var(--t-estado-clasificado);
+  --color-estado-clasificado-suave: var(--t-estado-clasificado-suave);
+  --color-estado-validacion: var(--t-estado-validacion);
+  --color-estado-validacion-suave: var(--t-estado-validacion-suave);
+  --color-estado-turnado: var(--t-estado-turnado);
+  --color-estado-turnado-suave: var(--t-estado-turnado-suave);
+  --color-estado-atencion: var(--t-estado-atencion);
+  --color-estado-atencion-suave: var(--t-estado-atencion-suave);
+  --color-estado-atendido: var(--t-estado-atendido);
+  --color-estado-atendido-suave: var(--t-estado-atendido-suave);
+  --color-estado-cerrado: var(--t-estado-cerrado);
+  --color-estado-cerrado-suave: var(--t-estado-cerrado-suave);
+
+  --color-equidad-1: var(--t-equidad-1);
+  --color-equidad-2: var(--t-equidad-2);
+  --color-equidad-3: var(--t-equidad-3);
+  --color-equidad-4: var(--t-equidad-4);
+  --color-equidad-5: var(--t-equidad-5);
+  --color-equidad-sin-datos: var(--t-equidad-sin-datos);
+  --color-mapa-borde: var(--t-mapa-borde);
+
+  --color-grafica-1: var(--t-grafica-1);
+  --color-grafica-2: var(--t-grafica-2);
+  --color-grafica-3: var(--t-grafica-3);
+  --color-grafica-4: var(--t-grafica-4);
+  --color-grafica-rejilla: var(--t-grafica-rejilla);
+
+  --color-fondo-acceso: var(--t-fondo-acceso);
+
+  /* Radios: 8 campos, 12 botones, 16 tarjetas y ventanas, 24 tarjeta de acceso */
+  --radius-campo: 8px;
+  --radius-boton: 12px;
+  --radius-tarjeta: 16px;
+  --radius-acceso: 24px;
+
+  --shadow-suave: var(--t-sombra-suave);
+  --shadow-media: var(--t-sombra-media);
+
+  /* Medidas */
+  --spacing-control: 2.75rem; /* 44 px: alto mínimo de botones y campos */
+  --container-acceso: 70rem; /* 1120 px: ancho máximo de la tarjeta de acceso */
+  --container-panel: 32rem; /* ancho del panel lateral */
+  --container-ventana: 28rem; /* ancho de las ventanas de confirmación */
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-fondo text-texto text-base;
+  }
+  :focus-visible {
+    outline: 2px solid var(--t-primario-hover);
+    outline-offset: 2px;
+  }
+  .oscuro :focus-visible {
+    outline-color: var(--t-primario-texto);
+  }
+  ::selection {
+    background: var(--t-primario-suave);
+  }
+}
+
+/* ---------- Animaciones (Animate CSS) ---------- */
+:root {
+  --animate-duration: 0.45s; /* "normal" */
+}
+.animacion-rapida {
+  --animate-duration: 0.25s;
+}
+
+/* Si la persona pidió reducir movimiento, no hay animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Edge agrega su propio botón para ver la contraseña; ya tenemos el nuestro. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}

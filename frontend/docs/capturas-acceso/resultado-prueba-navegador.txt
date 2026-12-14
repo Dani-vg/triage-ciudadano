@@ -1,0 +1,47 @@
+OK   sin sesión /bandeja → /acceso
+OK   no hay parpadeo del login mientras se revisa la sesión
+OK   campos vacíos muestran sus mensajes
+OK   contraseña mala → "Usuario o contraseña incorrectos"
+OK   la contraseña se borra tras el error
+OK   admin: entra y llega a /
+OK   admin: tutorial la primera vez
+OK   admin: al recargar sigue dentro
+OK   admin: el tutorial no vuelve a salir
+OK   admin: sale y vuelve a /acceso
+OK   supervisor: entra y llega a /
+OK   supervisor: tutorial la primera vez
+OK   supervisor: al recargar sigue dentro
+OK   supervisor: el tutorial no vuelve a salir
+OK   supervisor: /usuarios escrita a mano → "No tienes acceso"
+OK   supervisor: "Volver al inicio" lleva a /
+OK   supervisor: sale y vuelve a /acceso
+OK   capturista: entra y llega a /
+OK   capturista: tutorial la primera vez
+OK   capturista: al recargar sigue dentro
+OK   capturista: el tutorial no vuelve a salir
+OK   capturista: /mapa escrita a mano → "No tienes acceso"
+OK   capturista: "Volver al inicio" lleva a /
+OK   capturista: sale y vuelve a /acceso
+OK   responsable: entra y llega a /bandeja
+OK   responsable: tutorial la primera vez
+OK   responsable: al recargar sigue dentro
+OK   responsable: el tutorial no vuelve a salir
+OK   responsable: /reportes escrita a mano → "No tienes acceso"
+OK   responsable: "Volver al inicio" lleva a /bandeja
+OK   responsable: "/" lo manda a /bandeja
+OK   responsable: sale y vuelve a /acceso
+OK   auditor: entra y llega a /
+OK   auditor: tutorial la primera vez
+OK   auditor: al recargar sigue dentro
+OK   auditor: el tutorial no vuelve a salir
+OK   auditor: /reportes/nuevo escrita a mano → "No tienes acceso"
+OK   auditor: "Volver al inicio" lleva a /
+OK   auditor: sale y vuelve a /acceso
+OK   la contraseña no está en el almacenamiento del navegador
+OK   tras entrar vuelve a la página pedida (/reglas): /reglas
+OK   supervisor ve Reglas solo para ver
+OK   a los 14 minutos aparece "¿Sigues ahí?"
+OK   "Seguir conectado" cierra el aviso
+OK   sin actividad 15 min más → /acceso con "Tu sesión terminó"
+
+Sin errores en la consola
